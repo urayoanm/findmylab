@@ -36,24 +36,41 @@ struct CustomTabView: View {
         VStack(spacing: 0) {
             tabContent
 
-            // Custom expandable tab bar
-            HStack {
+            // FEBOPRI-style floating dark tab bar
+            HStack(spacing: 0) {
                 ForEach(CustomTab.allCases, id: \.self) { tab in
                     Button {
                         selectedTab = tab
                     } label: {
-                        VStack {
+                        VStack(spacing: 4) {
                             Image(systemName: tab.icon)
-                            Text(tab.title).font(.footnote)
+                                .font(.title2)
+                            Text(tab.title)
+                                .font(.caption)
                         }
+                        .foregroundStyle(selectedTab == tab ? Color(red: 0.04, green: 0.52, blue: 1.0) : .white)
+                        .padding(.vertical, 8)
+                        .padding(.horizontal, 10)
+                        .background {
+                            if selectedTab == tab {
+                                RoundedRectangle(cornerRadius: 12)
+                                    .fill(Color(white: 0.22))
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .tint(selectedTab == tab ? .blue : .primary)
                 }
-                .font(.title2)
-                .frame(maxWidth: .infinity)
             }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 22)
+                    .fill(Color(white: 0.13))
+            )
+            .padding(.horizontal, 12)
             .frame(height: 80)
         }
+        .preferredColorScheme(.dark)
     }
 
     @ViewBuilder
